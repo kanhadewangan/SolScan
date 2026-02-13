@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, TextInput, Pressable, Image } from "react-native";
 import axios from "axios";
-
+import { LinearGradient } from "expo-linear-gradient";
 export function Swap({ navigation }: any) {
     const [amount, setAmount] = useState(""); // keep as string for TextInput
     const [solPrice, setSolPrice] = useState<number | null>(null);
@@ -24,11 +24,12 @@ export function Swap({ navigation }: any) {
     const solAmount = solPrice ? (usdcAmount / solPrice) : 0;
 
     return (
+        <LinearGradient
+            colors={['#2A7B9B', '#57C785','#EDDD53']}
+            style={{ flex: 1 }}
+        >
         <View className="flex-1 items-center justify-center"
-            style={{
-                backgroundColor: "#6C1AFF",
-                // fallback for tailwind, use a vertical gradient if your setup supports it
-            }}
+           
         >
             <View className="w-[95%] max-w-md bg-[#181C23] rounded-2xl p-4 shadow-lg border border-[#23272F]">
                 {/* Tabs and actions */}
@@ -110,5 +111,6 @@ export function Swap({ navigation }: any) {
                 </Pressable>
             </View>
         </View>
+        </LinearGradient>
     );
 }

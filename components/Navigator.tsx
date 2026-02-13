@@ -5,7 +5,9 @@ import { Account } from 'account';
 import { Home } from 'Home';
 import { Swap } from 'Swap';
 import { ArrowUpDown, House } from 'lucide-react-native/icons';
-import { CircleUser } from 'lucide-react-native';
+import { Bitcoin, CircleUser } from 'lucide-react-native';
+import { Token } from 'Token';
+import { TokenInfo } from 'Info';
 
 const Tab = createBottomTabNavigator();
 
@@ -36,6 +38,13 @@ export function RootStack() {
         }}
       />
       <Tab.Screen
+        name="Token"
+        component={Token}
+        options={{
+          tabBarIcon: ({ color, size }) => <Bitcoin color={color} size={size} />,
+        }}
+      />
+      <Tab.Screen
         name="Account"
         component={Account}
         options={{
@@ -48,8 +57,13 @@ export function RootStack() {
         options={{
           tabBarIcon: ({ color, size }) => <ArrowUpDown color={color} size={size} />,
         }}
+
       />
+      <Tab.Screen name="Info" component={TokenInfo} options={{ tabBarButton: () => null, tabBarVisible: false }} />
+
+      
     </Tab.Navigator>
+  
   );
 }
 
