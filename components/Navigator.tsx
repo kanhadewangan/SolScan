@@ -59,7 +59,7 @@ export function RootStack() {
         }}
 
       />
-      <Tab.Screen name="Info" component={TokenInfo} options={{ tabBarButton: () => null, tabBarVisible: false }} />
+      <Tab.Screen name="Info" component={TokenInfo} options={{ tabBarButton: () => null, }} />
 
       
     </Tab.Navigator>
