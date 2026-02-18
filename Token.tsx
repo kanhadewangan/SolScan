@@ -44,7 +44,7 @@ export function Token() {
         try {
             const response = await axios.get("https://api.freecryptoapi.com/v1/getCryptoList", {
                 headers: {
-                    'Authorization': `Bearer `
+                    'Authorization': `Bearer apf7lua9vhotbegbw9ct`
                 }
             });
             const filtered = response.data.result.filter((item: any) =>

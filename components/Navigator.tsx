@@ -1,14 +1,14 @@
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Account } from 'account';
+import { ExplorerScreen } from 'account';
 import { Home } from 'Home';
 import { Swap } from 'Swap';
 import { ArrowUpDown, House } from 'lucide-react-native/icons';
-import { Bitcoin, CircleUser } from 'lucide-react-native';
+import { Bitcoin, CircleUser, Settings } from 'lucide-react-native';
 import { Token } from 'Token';
 import { TokenInfo } from 'Info';
-
+import setting from 'setting';
 const Tab = createBottomTabNavigator();
 
 export function RootStack() {
@@ -17,10 +17,11 @@ export function RootStack() {
       initialRouteName="Home"
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: '#f3e8ff',
-          borderTopColor: '##f3e8ff',
+          borderTopColor: '#f3e8ff', // Also fixed the double hash typo
           borderTopWidth: 1,
           height: 60,
+        
+        
         },
         tabBarActiveTintColor: '#A259FF',
         tabBarInactiveTintColor: '#888888',
@@ -46,7 +47,7 @@ export function RootStack() {
       />
       <Tab.Screen
         name="Account"
-        component={Account}
+        component={ExplorerScreen}
         options={{
           tabBarIcon:({size,color})=> <CircleUser size={size} color={color}/>
         }}
@@ -59,8 +60,12 @@ export function RootStack() {
         }}
 
       />
-      <Tab.Screen name="Info" component={TokenInfo} options={{ tabBarButton: () => null, }} />
 
+<Tab.Screen name="Setting" component={setting}  
+options={{
+  tabBarIcon: ({ color, size }) => <Settings color={color} size={size} />,
+}}
+  />
       
     </Tab.Navigator>
   

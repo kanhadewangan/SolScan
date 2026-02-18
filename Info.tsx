@@ -2,23 +2,23 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import axios from "axios";
-import { LineChart } from "react-native-gifted-charts";
+import { BarChart, LineChart } from "react-native-gifted-charts";
 
 export function TokenInfo({ route }: { route: any }) {
     const symbol = route.params?.name;
   const [tokenData, setTokenData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [chartData, setChartData] = useState<any[]>([]);
   console.log("Fetching data for symbol:", symbol);
   useEffect(() => {
     const fetchTokenData = async () => {
       setLoading(true);
       try {
+        const chartData= [];
         const res = await axios.get(
           `https://api.freecryptoapi.com/v1/getData?symbol=${symbol}`,
           {
             headers: {
-              Authorization: `Bearer ${process.env.FREECRYPTOAPI_KEY}`,
+              Authorization: `Bearer apf7lua9vhotbegbw9ct`,
               "Content-Type": "application/json",
             },
           }
@@ -31,7 +31,7 @@ export function TokenInfo({ route }: { route: any }) {
             value: point.price,
             label: new Date(point.timestamp * 1000).toLocaleTimeString(),
           }));
-          setChartData(chartPoints);
+
         }
       } catch (err) {
         setTokenData(null);
@@ -90,14 +90,26 @@ export function TokenInfo({ route }: { route: any }) {
         )}
           <View style={{ backgroundColor: "white", borderRadius: 16, padding: 12, marginBottom: 24 }}>
             <Text style={{ color: "#185a9d", fontWeight: "bold", marginBottom: 8 }}>Price Trend</Text>
-            <LineChart
+            <BarChart
               initialSpacing={0}
-              data={chartData}
+              data={[
+                { value: 100, label: "1h" },
+                { value: 105, label: "2h" },
+                { value: 102, label: "3h" },
+                { value: 110, label: "4h" },
+                { value: 108, label: "5h" },
+                { value: 115, label: "6h" },
+                { value: 112, label: "7h" },
+                { value: 120, label: "8h" },
+                { value: 118, label: "9h" },
+                { value: 125, label: "10h" },
+
+              ]}
               width={300}
               height={200}
-              hideDataPoints
-              color="#4c669f"
-              areaChart
+              
+              color="#fafafa"
+              
               yAxisColor="#185a9d"
               xAxisColor="#185a9d"
               yAxisTextStyle={{ color: "#185a9d" }}

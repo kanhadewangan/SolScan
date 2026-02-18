@@ -1,14 +1,28 @@
-import React from "react";
-import { View, Text, TextInput, Button, TouchableOpacity, ActivityIndicator } from "react-native";
-import { useState } from "react";
+import { useWallet } from "./components/wallte/useWallet";
+import { ConnectButton } from "./components/ConnectionButton";
+import { View, Text } from "react-native";
+import { ConnectedWalletCard } from "./components/ConnectedWalletCard";
+export  function ExplorerScreen() {
+  const wallet = useWallet();
 
+  return (
+    <View className="flex-1 bg-white px-4 pt-8">
+      {/* Header with Connect Button */}
+      <View className="flex-row items-center justify-between mb-4">
+        <Text className="text-2xl font-bold">◎ SolScan</Text>
+        <ConnectButton
+          connected={wallet.connected}
+          connecting={wallet.connecting}
+          publicKey={wallet.publicKey?.toBase58() ?? null}
+          onConnect={wallet.connect}
+          onDisconnect={wallet.disconnect}
+        />
+      </View>
 
+      {/* When connected, show quick balance */}
+      {wallet.connected && <ConnectedWalletCard wallet={wallet} />}
 
-export function Account({navigation}: any) {
-
-    return(
-        <View className="flex-1 items-center justify-center bg-white/30 rounded-3xl p-6 shadow-lg border border-gray-800">
-            <Text className="text-2xl font-bold text-black">Account Screen</Text>
-        </View>
-    )
+      {/* ...rest of explorer... */}
+    </View>
+  );
 }
